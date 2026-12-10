@@ -9,3 +9,5 @@ toolchain:
   - zephyr
 vendor: milkv
 ram: 258048
+supported:
+  - watchdog

@@ -12,6 +12,10 @@
 	compatible = "milkv,duo256m", "sophgo,sg2002";
 	model = "Milk-V Duo 256M";
 
+	aliases {
+		watchdog0 = &wdt0;
+	};
+
 	chosen {
 		zephyr,console = &uart0;
 		zephyr,shell-uart = &uart0;
@@ -31,5 +35,9 @@
 
 &uart0 {
 	current-speed = <115200>;
+	status = "okay";
+};
+
+&wdt0 {
 	status = "okay";
 };

@@ -37,6 +37,12 @@
 			     <GIC_PPI 10 IRQ_TYPE_LEVEL IRQ_DEFAULT_PRIORITY>;
 	};
 
+	clk_25m: clock-25m {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <DT_FREQ_M(25)>;
+	};
+
 	soc {
 		gic: interrupt-controller@1f01000 {
 			compatible = "arm,gic-v2", "arm,gic";
@@ -53,6 +59,14 @@
 			reg-shift = <2>;
 			clock-frequency = <DT_FREQ_M(25)>;
 			interrupts = <GIC_SPI 28 IRQ_TYPE_LEVEL IRQ_DEFAULT_PRIORITY>;
+			status = "disabled";
+		};
+
+		wdt0: watchdog@3010000 {
+			compatible = "snps,designware-watchdog";
+			reg = <0x03010000 0x1000>;
+			clocks = <&clk_25m>;
+			interrupts = <GIC_SPI 42 IRQ_TYPE_LEVEL IRQ_DEFAULT_PRIORITY>;
 			status = "disabled";
 		};
 	};
